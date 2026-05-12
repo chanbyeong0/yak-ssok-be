@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+beanie
+motor
+pydantic
+pydantic-settings
+phonenumbers
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+pytest
+pytest-asyncio
+httpx
