@@ -4,6 +4,7 @@ from app.core.error_codes import (
     INVALID_CREDENTIALS,
     INVALID_REFRESH_TOKEN,
     PHONE_NUMBER_ALREADY_REGISTERED,
+    REMINDER_NOT_FOUND,
 )
 from app.core.exceptions import AppError
 
@@ -13,6 +14,7 @@ __all__ = [
     "INVALID_CREDENTIALS",
     "INVALID_REFRESH_TOKEN",
     "PHONE_NUMBER_ALREADY_REGISTERED",
+    "REMINDER_NOT_FOUND",
     "settings",
 ]
 
