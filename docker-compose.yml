@@ -5,60 +5,50 @@ services:
     env_file:
       - .env
     environment:
-      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-root}:${MONGO_INITDB_ROOT_PASSWORD:-example}@mongo:27017
+      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-yakssok_root}:${MONGO_INITDB_ROOT_PASSWORD:-yakssok_mongo_2026}@mongo:27017
     ports:
       - "${APP_PORT:-8000}:8000"
     depends_on:
-      mongo:
-        condition: service_healthy
+      - mongo
     volumes:
       - .:/app
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - yaksok
 
   mongo:
     image: mongo:7
     container_name: yak-ssok-mongo
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-root}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-example}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-yakssok_root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-yakssok_mongo_2026}
     ports:
-      - "27017:27017"
+      - "8917:27017"
     volumes:
       - mongo_data:/data/db
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "mongosh",
-          "--quiet",
-          "-u",
-          "${MONGO_INITDB_ROOT_USERNAME:-root}",
-          "-p",
-          "${MONGO_INITDB_ROOT_PASSWORD:-example}",
-          "--authenticationDatabase",
-          "admin",
-          "--eval",
-          "db.adminCommand('ping').ok",
-        ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+    networks:
+      - yaksok
 
   mongo-express:
     image: mongo-express:1
     container_name: yak-ssok-mongo-express
     restart: unless-stopped
     environment:
-      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_INITDB_ROOT_USERNAME:-root}
-      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-example}
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_INITDB_ROOT_USERNAME:-yakssok_root}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-yakssok_mongo_2026}
       ME_CONFIG_MONGODB_SERVER: mongo
-      ME_CONFIG_BASICAUTH: "false"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USERNAME:-yakssok_admin}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:-yakssok_admin_2026}
     ports:
-      - "8081:8081"
-    depends_on:
-      mongo:
-        condition: service_healthy
+      - "8981:8081"
+    networks:
+      - yaksok
+
+networks:
+  yaksok:
+    name: yaksok
+    external: true
 
 volumes:
   mongo_data:

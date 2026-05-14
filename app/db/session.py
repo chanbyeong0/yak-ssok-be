@@ -1,18 +1,19 @@
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo.server_api import ServerApi
-
 from beanie import init_beanie
+from pymongo import AsyncMongoClient
+from pymongo.server_api import ServerApi
 
 from app.core import settings
 from app.models import RefreshToken, User
 
 
-mongo_client: AsyncIOMotorClient | None = None
+mongo_client: AsyncMongoClient | None = None
 
 
 async def init_db() -> None:
     global mongo_client
-    mongo_client = AsyncIOMotorClient(settings.MONGO_URI, server_api=ServerApi("1"))
+    mongo_client = AsyncMongoClient(
+        settings.mongo_uri_safe, server_api=ServerApi("1")
+    )
     await init_beanie(
         database=mongo_client[settings.MONGO_DB_NAME],
         document_models=[User, RefreshToken],
@@ -21,4 +22,4 @@ async def init_db() -> None:
 
 async def close_db() -> None:
     if mongo_client is not None:
-        mongo_client.close()
+        await mongo_client.close()

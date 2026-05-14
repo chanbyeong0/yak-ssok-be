@@ -4,7 +4,7 @@ from collections.abc import AsyncIterator
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 
-os.environ.setdefault("MONGO_URI", "mongodb://root:example@localhost:27017")
+os.environ.setdefault("MONGO_URI", "mongodb://root:example@localhost:8917")
 os.environ.setdefault("MONGO_DB_NAME", "yak_ssok_test")
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key")
 
